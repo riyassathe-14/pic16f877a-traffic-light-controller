@@ -1,0 +1,734 @@
+
+
+Microchip MPLAB XC8 Assembler V3.10 build 20250813170317 
+                                                                                               Sun May 10 10:00:57 2026
+
+Microchip MPLAB XC8 C Compiler v3.10 (Free license) build 20250813170317 Og1 
+     1                           	processor	16F877A
+     2                           	pagewidth 120
+     3                           	opt	flic
+     4                           	psect	cinit,global,class=CODE,space=0,merge=1,delta=2
+     5                           	psect	cstackCOMMON,global,class=COMMON,space=1,delta=1,noexec
+     6                           	psect	maintext,global,class=CODE,space=0,split=1,delta=2
+     7                           	psect	text1,local,class=CODE,space=0,merge=1,delta=2
+     8                           	psect	intentry,global,class=CODE,space=0,delta=2
+     9                           	psect	text2,local,class=CODE,space=0,merge=1,delta=2
+    10                           	psect	config,global,abs,ovrld,class=CONFIG,space=4,delta=2,noexec
+    11                           	dabs	1,0x7E,2
+    12     0000                     
+    13                           ; Generated 26/03/2025 GMT
+    14                           ; 
+    15                           ; Copyright © 2025, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    16                           ; All rights reserved.
+    17                           ; 
+    18                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    19                           ; 
+    20                           ; Redistribution and use in source and binary forms, with or without modification, are
+    21                           ; permitted provided that the following conditions are met:
+    22                           ; 
+    23                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    24                           ;        conditions and the following disclaimer.
+    25                           ; 
+    26                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    27                           ;        of conditions and the following disclaimer in the documentation and/or other
+    28                           ;        materials provided with the distribution. Publication is not required when
+    29                           ;        this file is used in an embedded application.
+    30                           ; 
+    31                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    32                           ;        software without specific prior written permission.
+    33                           ; 
+    34                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    35                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    36                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    37                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    38                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    39                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    40                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    41                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    42                           ; 
+    43                           ; 
+    44                           ; Code-generator required, PIC16F877A Definitions
+    45                           ; 
+    46                           ; SFR Addresses
+    47     0004                     fsr             equ	4
+    48     0004                     fsr0            equ	4
+    49     0000                     indf            equ	0
+    50     0000                     indf0           equ	0
+    51     0002                     pc              equ	2
+    52     0002                     pcl             equ	2
+    53     000A                     pclath          equ	10
+    54     0003                     status          equ	3
+    55     0000                     INDF            equ	0	;# 
+    56     0001                     TMR0            equ	1	;# 
+    57     0002                     PCL             equ	2	;# 
+    58     0003                     STATUS          equ	3	;# 
+    59     0004                     FSR             equ	4	;# 
+    60     0005                     PORTA           equ	5	;# 
+    61     0006                     PORTB           equ	6	;# 
+    62     0007                     PORTC           equ	7	;# 
+    63     0008                     PORTD           equ	8	;# 
+    64     0009                     PORTE           equ	9	;# 
+    65     000A                     PCLATH          equ	10	;# 
+    66     000B                     INTCON          equ	11	;# 
+    67     000C                     PIR1            equ	12	;# 
+    68     000D                     PIR2            equ	13	;# 
+    69     000E                     TMR1            equ	14	;# 
+    70     000E                     TMR1L           equ	14	;# 
+    71     000F                     TMR1H           equ	15	;# 
+    72     0010                     T1CON           equ	16	;# 
+    73     0011                     TMR2            equ	17	;# 
+    74     0012                     T2CON           equ	18	;# 
+    75     0013                     SSPBUF          equ	19	;# 
+    76     0014                     SSPCON          equ	20	;# 
+    77     0015                     CCPR1           equ	21	;# 
+    78     0015                     CCPR1L          equ	21	;# 
+    79     0016                     CCPR1H          equ	22	;# 
+    80     0017                     CCP1CON         equ	23	;# 
+    81     0018                     RCSTA           equ	24	;# 
+    82     0019                     TXREG           equ	25	;# 
+    83     001A                     RCREG           equ	26	;# 
+    84     001B                     CCPR2           equ	27	;# 
+    85     001B                     CCPR2L          equ	27	;# 
+    86     001C                     CCPR2H          equ	28	;# 
+    87     001D                     CCP2CON         equ	29	;# 
+    88     001E                     ADRESH          equ	30	;# 
+    89     001F                     ADCON0          equ	31	;# 
+    90     0081                     OPTION_REG      equ	129	;# 
+    91     0085                     TRISA           equ	133	;# 
+    92     0086                     TRISB           equ	134	;# 
+    93     0087                     TRISC           equ	135	;# 
+    94     0088                     TRISD           equ	136	;# 
+    95     0089                     TRISE           equ	137	;# 
+    96     008C                     PIE1            equ	140	;# 
+    97     008D                     PIE2            equ	141	;# 
+    98     008E                     PCON            equ	142	;# 
+    99     0091                     SSPCON2         equ	145	;# 
+   100     0092                     PR2             equ	146	;# 
+   101     0093                     SSPADD          equ	147	;# 
+   102     0094                     SSPSTAT         equ	148	;# 
+   103     0098                     TXSTA           equ	152	;# 
+   104     0099                     SPBRG           equ	153	;# 
+   105     009C                     CMCON           equ	156	;# 
+   106     009D                     CVRCON          equ	157	;# 
+   107     009E                     ADRESL          equ	158	;# 
+   108     009F                     ADCON1          equ	159	;# 
+   109     010C                     EEDATA          equ	268	;# 
+   110     010D                     EEADR           equ	269	;# 
+   111     010E                     EEDATH          equ	270	;# 
+   112     010F                     EEADRH          equ	271	;# 
+   113     018C                     EECON1          equ	396	;# 
+   114     018D                     EECON2          equ	397	;# 
+   115     0000                     INDF            equ	0	;# 
+   116     0001                     TMR0            equ	1	;# 
+   117     0002                     PCL             equ	2	;# 
+   118     0003                     STATUS          equ	3	;# 
+   119     0004                     FSR             equ	4	;# 
+   120     0005                     PORTA           equ	5	;# 
+   121     0006                     PORTB           equ	6	;# 
+   122     0007                     PORTC           equ	7	;# 
+   123     0008                     PORTD           equ	8	;# 
+   124     0009                     PORTE           equ	9	;# 
+   125     000A                     PCLATH          equ	10	;# 
+   126     000B                     INTCON          equ	11	;# 
+   127     000C                     PIR1            equ	12	;# 
+   128     000D                     PIR2            equ	13	;# 
+   129     000E                     TMR1            equ	14	;# 
+   130     000E                     TMR1L           equ	14	;# 
+   131     000F                     TMR1H           equ	15	;# 
+   132     0010                     T1CON           equ	16	;# 
+   133     0011                     TMR2            equ	17	;# 
+   134     0012                     T2CON           equ	18	;# 
+   135     0013                     SSPBUF          equ	19	;# 
+   136     0014                     SSPCON          equ	20	;# 
+   137     0015                     CCPR1           equ	21	;# 
+   138     0015                     CCPR1L          equ	21	;# 
+   139     0016                     CCPR1H          equ	22	;# 
+   140     0017                     CCP1CON         equ	23	;# 
+   141     0018                     RCSTA           equ	24	;# 
+   142     0019                     TXREG           equ	25	;# 
+   143     001A                     RCREG           equ	26	;# 
+   144     001B                     CCPR2           equ	27	;# 
+   145     001B                     CCPR2L          equ	27	;# 
+   146     001C                     CCPR2H          equ	28	;# 
+   147     001D                     CCP2CON         equ	29	;# 
+   148     001E                     ADRESH          equ	30	;# 
+   149     001F                     ADCON0          equ	31	;# 
+   150     0081                     OPTION_REG      equ	129	;# 
+   151     0085                     TRISA           equ	133	;# 
+   152     0086                     TRISB           equ	134	;# 
+   153     0087                     TRISC           equ	135	;# 
+   154     0088                     TRISD           equ	136	;# 
+   155     0089                     TRISE           equ	137	;# 
+   156     008C                     PIE1            equ	140	;# 
+   157     008D                     PIE2            equ	141	;# 
+   158     008E                     PCON            equ	142	;# 
+   159     0091                     SSPCON2         equ	145	;# 
+   160     0092                     PR2             equ	146	;# 
+   161     0093                     SSPADD          equ	147	;# 
+   162     0094                     SSPSTAT         equ	148	;# 
+   163     0098                     TXSTA           equ	152	;# 
+   164     0099                     SPBRG           equ	153	;# 
+   165     009C                     CMCON           equ	156	;# 
+   166     009D                     CVRCON          equ	157	;# 
+   167     009E                     ADRESL          equ	158	;# 
+   168     009F                     ADCON1          equ	159	;# 
+   169     010C                     EEDATA          equ	268	;# 
+   170     010D                     EEADR           equ	269	;# 
+   171     010E                     EEDATH          equ	270	;# 
+   172     010F                     EEADRH          equ	271	;# 
+   173     018C                     EECON1          equ	396	;# 
+   174     018D                     EECON2          equ	397	;# 
+   175     0008                     _PORTD          set	8
+   176     005C                     _INTE           set	92
+   177     005F                     _GIE            set	95
+   178     0046                     _RD6            set	70
+   179     0059                     _INTF           set	89
+   180     0081                     _OPTION_REGbits set	129
+   181     0088                     _TRISD          set	136
+   182     0430                     _TRISB0         set	1072
+   183                           
+   184                           	psect	cinit
+   185     000F                     start_initialization:	
+   186                           ; #config settings
+   187                           
+   188     000F                     __initialization:
+   189     000F                     end_of_initialization:	
+   190                           ;End of C runtime variable initialization code
+   191                           
+   192     000F                     __end_of__initialization:
+   193     000F  0183               	clrf	3
+   194     0010  120A  118A  2813   	ljmp	_main	;jump to C main() function
+   195                           
+   196                           	psect	cstackCOMMON
+   197     0070                     __pcstackCOMMON:
+   198     0070                     ?_pedestrian_crossing:
+   199     0070                     ?_ISR:	
+   200                           ; 1 bytes @ 0x0
+   201                           
+   202     0070                     ?_main:	
+   203                           ; 1 bytes @ 0x0
+   204                           
+   205     0070                     ??_pedestrian_crossing:	
+   206                           ; 1 bytes @ 0x0
+   207                           
+   208                           
+   209                           ; 1 bytes @ 0x0
+   210     0070                     	ds	3
+   211     0073                     ??_ISR:
+   212                           
+   213                           ; 1 bytes @ 0x3
+   214     0073                     	ds	2
+   215     0075                     ??_main:
+   216                           
+   217                           ; 1 bytes @ 0x5
+   218     0075                     	ds	3
+   219                           
+   220                           	psect	maintext
+   221     0013                     __pmaintext:	
+   222 ;;
+   223 ;;Main: autosize = 0, tempsize = 3, incstack = 0, save=0
+   224 ;;
+   225 ;; *************** function _main *****************
+   226 ;; Defined at:
+   227 ;;		line 130 in file "newmain.c"
+   228 ;; Parameters:    Size  Location     Type
+   229 ;;		None
+   230 ;; Auto vars:     Size  Location     Type
+   231 ;;		None
+   232 ;; Return value:  Size  Location     Type
+   233 ;;                  1    wreg      void 
+   234 ;; Registers used:
+   235 ;;		wreg, status,2
+   236 ;; Tracked objects:
+   237 ;;		On entry : B00/0
+   238 ;;		On exit  : 0/0
+   239 ;;		Unchanged: 0/0
+   240 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   241 ;;      Params:         0       0       0       0       0
+   242 ;;      Locals:         0       0       0       0       0
+   243 ;;      Temps:          3       0       0       0       0
+   244 ;;      Totals:         3       0       0       0       0
+   245 ;;Total ram usage:        3 bytes
+   246 ;; Hardware stack levels required when called: 2
+   247 ;; This function calls:
+   248 ;;		Nothing
+   249 ;; This function is called by:
+   250 ;;		Startup code after reset
+   251 ;; This function uses a non-reentrant model
+   252 ;;
+   253                           
+   254     0013                     _main:	
+   255                           ;psect for function _main
+   256                           
+   257     0013                     l593:	
+   258                           ;incstack = 0
+   259                           ; Regs used in _main: [wreg+status,2]
+   260                           
+   261                           
+   262                           ;newmain.c: 145:     TRISD = 0x00;
+   263     0013  1683               	bsf	3,5	;RP0=1, select bank1
+   264     0014  1303               	bcf	3,6	;RP1=0, select bank1
+   265     0015  0188               	clrf	8	;volatile
+   266                           
+   267                           ;newmain.c: 149:     PORTD = 0x00;
+   268     0016  1283               	bcf	3,5	;RP0=0, select bank0
+   269     0017  1303               	bcf	3,6	;RP1=0, select bank0
+   270     0018  0188               	clrf	8	;volatile
+   271     0019                     l595:
+   272                           
+   273                           ;newmain.c: 154:     TRISB0 = 1;
+   274     0019  1683               	bsf	3,5	;RP0=1, select bank1
+   275     001A  1303               	bcf	3,6	;RP1=0, select bank1
+   276     001B  1406               	bsf	6,0	;volatile
+   277     001C                     l597:
+   278                           
+   279                           ;newmain.c: 166:     GIE = 1;
+   280     001C  178B               	bsf	11,7	;volatile
+   281     001D                     l599:
+   282                           
+   283                           ;newmain.c: 172:     INTE = 1;
+   284     001D  160B               	bsf	11,4	;volatile
+   285     001E                     l601:
+   286                           
+   287                           ;newmain.c: 176:     INTF = 0;
+   288     001E  108B               	bcf	11,1	;volatile
+   289     001F                     l603:
+   290                           
+   291                           ;newmain.c: 182:     OPTION_REGbits.INTEDG = 1;
+   292     001F  1701               	bsf	1,6	;volatile
+   293     0020                     l605:
+   294                           
+   295                           ;newmain.c: 191:     {;newmain.c: 215:         PORTD = 0x0C;
+   296     0020  300C               	movlw	12
+   297     0021  1283               	bcf	3,5	;RP0=0, select bank0
+   298     0022  1303               	bcf	3,6	;RP1=0, select bank0
+   299     0023  0088               	movwf	8	;volatile
+   300     0024                     l607:
+   301                           
+   302                           ;newmain.c: 219:         _delay((unsigned long)((5000)*(20000000/4000.0)));
+   303     0024  307F               	movlw	127
+   304     0025  00F7               	movwf	??_main+2
+   305     0026  30D4               	movlw	212
+   306     0027  00F6               	movwf	??_main+1
+   307     0028  3031               	movlw	49
+   308     0029  00F5               	movwf	??_main
+   309     002A                     u27:
+   310     002A  0BF5               	decfsz	??_main,f
+   311     002B  282A               	goto	u27
+   312     002C  0BF6               	decfsz	??_main+1,f
+   313     002D  282A               	goto	u27
+   314     002E  0BF7               	decfsz	??_main+2,f
+   315     002F  282A               	goto	u27
+   316     0030  2831               	nop2
+   317     0031                     l609:
+   318                           
+   319                           ;newmain.c: 240:         PORTD = 0x0A;
+   320     0031  300A               	movlw	10
+   321     0032  1283               	bcf	3,5	;RP0=0, select bank0
+   322     0033  1303               	bcf	3,6	;RP1=0, select bank0
+   323     0034  0088               	movwf	8	;volatile
+   324     0035                     l611:
+   325                           
+   326                           ;newmain.c: 242:         _delay((unsigned long)((2000)*(20000000/4000.0)));
+   327     0035  3033               	movlw	51
+   328     0036  00F7               	movwf	??_main+2
+   329     0037  30BB               	movlw	187
+   330     0038  00F6               	movwf	??_main+1
+   331     0039  30DF               	movlw	223
+   332     003A  00F5               	movwf	??_main
+   333     003B                     u37:
+   334     003B  0BF5               	decfsz	??_main,f
+   335     003C  283B               	goto	u37
+   336     003D  0BF6               	decfsz	??_main+1,f
+   337     003E  283B               	goto	u37
+   338     003F  0BF7               	decfsz	??_main+2,f
+   339     0040  283B               	goto	u37
+   340     0041  2842               	nop2
+   341     0042                     l613:
+   342                           
+   343                           ;newmain.c: 263:         PORTD = 0x21;
+   344     0042  3021               	movlw	33
+   345     0043  1283               	bcf	3,5	;RP0=0, select bank0
+   346     0044  1303               	bcf	3,6	;RP1=0, select bank0
+   347     0045  0088               	movwf	8	;volatile
+   348     0046                     l615:
+   349                           
+   350                           ;newmain.c: 265:         _delay((unsigned long)((5000)*(20000000/4000.0)));
+   351     0046  307F               	movlw	127
+   352     0047  00F7               	movwf	??_main+2
+   353     0048  30D4               	movlw	212
+   354     0049  00F6               	movwf	??_main+1
+   355     004A  3031               	movlw	49
+   356     004B  00F5               	movwf	??_main
+   357     004C                     u47:
+   358     004C  0BF5               	decfsz	??_main,f
+   359     004D  284C               	goto	u47
+   360     004E  0BF6               	decfsz	??_main+1,f
+   361     004F  284C               	goto	u47
+   362     0050  0BF7               	decfsz	??_main+2,f
+   363     0051  284C               	goto	u47
+   364     0052  2853               	nop2
+   365     0053                     l617:
+   366                           
+   367                           ;newmain.c: 286:         PORTD = 0x11;
+   368     0053  3011               	movlw	17
+   369     0054  1283               	bcf	3,5	;RP0=0, select bank0
+   370     0055  1303               	bcf	3,6	;RP1=0, select bank0
+   371     0056  0088               	movwf	8	;volatile
+   372     0057                     l619:
+   373                           
+   374                           ;newmain.c: 288:         _delay((unsigned long)((2000)*(20000000/4000.0)));
+   375     0057  3033               	movlw	51
+   376     0058  00F7               	movwf	??_main+2
+   377     0059  30BB               	movlw	187
+   378     005A  00F6               	movwf	??_main+1
+   379     005B  30DF               	movlw	223
+   380     005C  00F5               	movwf	??_main
+   381     005D                     u57:
+   382     005D  0BF5               	decfsz	??_main,f
+   383     005E  285D               	goto	u57
+   384     005F  0BF6               	decfsz	??_main+1,f
+   385     0060  285D               	goto	u57
+   386     0061  0BF7               	decfsz	??_main+2,f
+   387     0062  285D               	goto	u57
+   388     0063  2864               	nop2
+   389     0064  2820               	goto	l605
+   390     0065  120A  118A  280C   	ljmp	start
+   391     0068                     __end_of_main:
+   392                           
+   393                           	psect	text1
+   394     008A                     __ptext1:	
+   395 ;; *************** function _ISR *****************
+   396 ;; Defined at:
+   397 ;;		line 70 in file "newmain.c"
+   398 ;; Parameters:    Size  Location     Type
+   399 ;;		None
+   400 ;; Auto vars:     Size  Location     Type
+   401 ;;		None
+   402 ;; Return value:  Size  Location     Type
+   403 ;;                  1    wreg      void 
+   404 ;; Registers used:
+   405 ;;		wreg, status,2, status,0, pclath, cstack
+   406 ;; Tracked objects:
+   407 ;;		On entry : 0/0
+   408 ;;		On exit  : 0/0
+   409 ;;		Unchanged: 0/0
+   410 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   411 ;;      Params:         0       0       0       0       0
+   412 ;;      Locals:         0       0       0       0       0
+   413 ;;      Temps:          2       0       0       0       0
+   414 ;;      Totals:         2       0       0       0       0
+   415 ;;Total ram usage:        2 bytes
+   416 ;; Hardware stack levels used: 1
+   417 ;; Hardware stack levels required when called: 1
+   418 ;; This function calls:
+   419 ;;		_pedestrian_crossing
+   420 ;; This function is called by:
+   421 ;;		Interrupt level 1
+   422 ;; This function uses a non-reentrant model
+   423 ;;
+   424                           
+   425     008A                     _ISR:	
+   426                           ;psect for function _ISR
+   427                           
+   428     008A                     i1l587:
+   429                           
+   430                           ;newmain.c: 79:     if (INTF)
+   431     008A  1C8B               	btfss	11,1	;volatile
+   432     008B  288D               	goto	u1_21
+   433     008C  288E               	goto	u1_20
+   434     008D                     u1_21:
+   435     008D  2894               	goto	i1l26
+   436     008E                     u1_20:
+   437     008E                     i1l589:
+   438                           
+   439                           ;newmain.c: 80:     {;newmain.c: 83:         pedestrian_crossing();
+   440     008E  120A  118A  2068  120A  118A  	fcall	_pedestrian_crossing
+   441     0093                     i1l591:
+   442                           
+   443                           ;newmain.c: 85:         INTF = 0;
+   444     0093  108B               	bcf	11,1	;volatile
+   445     0094                     i1l26:
+   446     0094  0874               	movf	??_ISR+1,w
+   447     0095  008A               	movwf	10
+   448     0096  0E73               	swapf	??_ISR,w
+   449     0097  0083               	movwf	3
+   450     0098  0EFE               	swapf	btemp,f
+   451     0099  0E7E               	swapf	btemp,w
+   452     009A  0009               	retfie
+   453     009B                     __end_of_ISR:
+   454                           
+   455                           	psect	intentry
+   456     0004                     __pintentry:	
+   457                           ;incstack = 0
+   458                           ; Regs used in _ISR: [wreg+status,2+status,0+pclath+cstack]
+   459                           
+   460     0004                     interrupt_function:
+   461     007E                     saved_w         set	btemp
+   462     0004  00FE               	movwf	btemp
+   463     0005  0E03               	swapf	3,w
+   464     0006  00F3               	movwf	??_ISR
+   465     0007  080A               	movf	10,w
+   466     0008  00F4               	movwf	??_ISR+1
+   467     0009  120A  118A  288A   	ljmp	_ISR
+   468                           
+   469                           	psect	text2
+   470     0068                     __ptext2:	
+   471 ;; *************** function _pedestrian_crossing *****************
+   472 ;; Defined at:
+   473 ;;		line 93 in file "newmain.c"
+   474 ;; Parameters:    Size  Location     Type
+   475 ;;		None
+   476 ;; Auto vars:     Size  Location     Type
+   477 ;;		None
+   478 ;; Return value:  Size  Location     Type
+   479 ;;                  1    wreg      void 
+   480 ;; Registers used:
+   481 ;;		wreg
+   482 ;; Tracked objects:
+   483 ;;		On entry : 0/0
+   484 ;;		On exit  : 0/0
+   485 ;;		Unchanged: 0/0
+   486 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   487 ;;      Params:         0       0       0       0       0
+   488 ;;      Locals:         0       0       0       0       0
+   489 ;;      Temps:          3       0       0       0       0
+   490 ;;      Totals:         3       0       0       0       0
+   491 ;;Total ram usage:        3 bytes
+   492 ;; Hardware stack levels used: 1
+   493 ;; This function calls:
+   494 ;;		Nothing
+   495 ;; This function is called by:
+   496 ;;		_ISR
+   497 ;; This function uses a non-reentrant model
+   498 ;;
+   499                           
+   500     0068                     _pedestrian_crossing:	
+   501                           ;psect for function _pedestrian_crossing
+   502                           
+   503     0068                     i1l581:	
+   504                           ;incstack = 0
+   505                           ; Regs used in _pedestrian_crossing: [wreg]
+   506                           
+   507                           
+   508                           ;newmain.c: 110:     _delay((unsigned long)((1000)*(20000000/4000.0)));
+   509     0068  301A               	movlw	26
+   510     0069  00F2               	movwf	??_pedestrian_crossing+2
+   511     006A  305E               	movlw	94
+   512     006B  00F1               	movwf	??_pedestrian_crossing+1
+   513     006C  306E               	movlw	110
+   514     006D  00F0               	movwf	??_pedestrian_crossing
+   515     006E                     u6_27:
+   516     006E  0BF0               	decfsz	??_pedestrian_crossing,f
+   517     006F  286E               	goto	u6_27
+   518     0070  0BF1               	decfsz	??_pedestrian_crossing+1,f
+   519     0071  286E               	goto	u6_27
+   520     0072  0BF2               	decfsz	??_pedestrian_crossing+2,f
+   521     0073  286E               	goto	u6_27
+   522     0074  0000               	nop
+   523     0075                     i1l583:
+   524                           
+   525                           ;newmain.c: 111:     PORTD = 0x49;
+   526     0075  3049               	movlw	73
+   527     0076  1283               	bcf	3,5	;RP0=0, select bank0
+   528     0077  1303               	bcf	3,6	;RP1=0, select bank0
+   529     0078  0088               	movwf	8	;volatile
+   530                           
+   531                           ;newmain.c: 115:     _delay((unsigned long)((5000)*(20000000/4000.0)));
+   532     0079  307F               	movlw	127
+   533     007A  00F2               	movwf	??_pedestrian_crossing+2
+   534     007B  30D4               	movlw	212
+   535     007C  00F1               	movwf	??_pedestrian_crossing+1
+   536     007D  3031               	movlw	49
+   537     007E  00F0               	movwf	??_pedestrian_crossing
+   538     007F                     u7_27:
+   539     007F  0BF0               	decfsz	??_pedestrian_crossing,f
+   540     0080  287F               	goto	u7_27
+   541     0081  0BF1               	decfsz	??_pedestrian_crossing+1,f
+   542     0082  287F               	goto	u7_27
+   543     0083  0BF2               	decfsz	??_pedestrian_crossing+2,f
+   544     0084  287F               	goto	u7_27
+   545     0085  2886               	nop2
+   546     0086                     i1l585:
+   547                           
+   548                           ;newmain.c: 119:     RD6 = 0;
+   549     0086  1283               	bcf	3,5	;RP0=0, select bank0
+   550     0087  1303               	bcf	3,6	;RP1=0, select bank0
+   551     0088  1308               	bcf	8,6	;volatile
+   552     0089                     i1l29:
+   553     0089  0008               	return
+   554     008A                     __end_of_pedestrian_crossing:
+   555     0002                     ___latbits      equ	2
+   556     007E                     btemp           set	126	;btemp
+   557     007E                     btemp0          set	126
+   558     007F                     btemp1          set	127
+   559     007E                     wtemp0          set	126
+   560     007F                     wtemp0a         set	127
+   561     007F                     ttemp0a         set	127
+   562     0080                     ltemp0a         set	128
+   563                           
+   564                           	psect	config
+   565                           
+   566                           ;Config register CONFIG @ 0x2007
+   567                           ;	Oscillator Selection bits
+   568                           ;	FOSC = HS, HS oscillator
+   569                           ;	Watchdog Timer Enable bit
+   570                           ;	WDTE = OFF, WDT disabled
+   571                           ;	Power-up Timer Enable bit
+   572                           ;	PWRTE = ON, PWRT enabled
+   573                           ;	Brown-out Reset Enable bit
+   574                           ;	BOREN = ON, BOR enabled
+   575                           ;	Low-Voltage (Single-Supply) In-Circuit Serial Programming Enable bit
+   576                           ;	LVP = OFF, RB3 is digital I/O, HV on MCLR must be used for programming
+   577                           ;	Data EEPROM Memory Code Protection bit
+   578                           ;	CPD = OFF, Data EEPROM code protection off
+   579                           ;	Flash Program Memory Write Enable bits
+   580                           ;	WRT = OFF, Write protection off; all program memory may be written to by EECON control
+   581                           ;	In-Circuit Debugger Mode bit
+   582                           ;	DEBUG = 0x1, unprogrammed default
+   583                           ;	Flash Program Memory Code Protection bit
+   584                           ;	CP = OFF, Code protection off
+   585     2007                     	org	8199
+   586     2007  3F72               	dw	16242
+
+Data Sizes:
+    Strings     0
+    Constant    0
+    Data        0
+    BSS         0
+    Persistent  0
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMMON           14      8       8
+    BANK0            80      0       0
+    BANK1            80      0       0
+    BANK3            96      0       0
+    BANK2            96      0       0
+
+Pointer List with Targets:
+
+    None.
+
+Critical Paths under _main in COMMON
+
+    None.
+
+Critical Paths under _ISR in COMMON
+
+    _ISR->_pedestrian_crossing
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Critical Paths under _ISR in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Critical Paths under _ISR in BANK1
+
+    None.
+
+Critical Paths under _main in BANK3
+
+    None.
+
+Critical Paths under _ISR in BANK3
+
+    None.
+
+Critical Paths under _main in BANK2
+
+    None.
+
+Critical Paths under _ISR in BANK2
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                 3     3      0       0
+                                              5 COMMON     3     3      0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 0
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (1) _ISR                                                  2     2      0       0
+                                              3 COMMON     2     2      0
+                _pedestrian_crossing
+ ---------------------------------------------------------------------------------
+ (2) _pedestrian_crossing                                  3     3      0       0
+                                              0 COMMON     3     3      0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 2
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+
+ _ISR (ROOT)
+   _pedestrian_crossing
+
+Address spaces:
+Name               Size   Autos  Total    Usage
+BITCOMMON           14      0       0      0.0%
+BITBANK0            80      0       0      0.0%
+BITBANK1            80      0       0      0.0%
+BITBANK3            96      0       0      0.0%
+BITBANK2            96      0       0      0.0%
+COMMON              14      8       8     57.1%
+BANK0               80      0       0      0.0%
+BANK1               80      0       0      0.0%
+BANK3               96      0       0      0.0%
+BANK2               96      0       0      0.0%
+STACK                0      0       0      0.0%
+DATA                 0      0       8      0.0%
+
+
+Microchip Technology PIC Macro Assembler V3.10 build 20250813170317 
+Symbol Table                                                                                   Sun May 10 10:00:57 2026
+
+                         u27 002A                           u37 003B                           u47 004C  
+                         u57 005D                          l601 001E                          l611 0035  
+                        l603 001F                          l613 0042                          l605 0020  
+                        l615 0046                          l607 0024                          l617 0053  
+                        l609 0031                          l619 0057                          l593 0013  
+                        l595 0019                          l597 001C                          l599 001D  
+                        _GIE 005F                          _RD6 0046                          _ISR 008A  
+                       ?_ISR 0070                         _INTE 005C                         _INTF 0059  
+                       i1l26 0094                         i1l29 0089                         u1_20 008E  
+                       u1_21 008D                         u6_27 006E                         u7_27 007F  
+                       _main 0013                         btemp 007E                         start 000C  
+                      ??_ISR 0073                        ?_main 0070                        i1l581 0068  
+                      i1l583 0075                        i1l591 0093                        i1l585 0086  
+                      i1l587 008A                        i1l589 008E                        _PORTD 0008  
+                      _TRISD 0088                        btemp0 007E                        btemp1 007F  
+                      pclath 000A                        status 0003                        wtemp0 007E  
+            __initialization 000F                 __end_of_main 0068          _pedestrian_crossing 0068  
+                     ??_main 0075         ?_pedestrian_crossing 0070                       _TRISB0 0430  
+                     ltemp0a 0080                       saved_w 007E                       ttemp0a 007F  
+      ??_pedestrian_crossing 0070                       wtemp0a 007F      __end_of__initialization 000F  
+             __pcstackCOMMON 0070               _OPTION_REGbits 0081                   __pmaintext 0013  
+                 __pintentry 0004                      __ptext1 008A                      __ptext2 0068  
+       end_of_initialization 000F  __end_of_pedestrian_crossing 008A          start_initialization 000F  
+                __end_of_ISR 009B                    ___latbits 0002            interrupt_function 0004  
+                   intlevel1 0000  
